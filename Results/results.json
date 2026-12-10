@@ -1,0 +1,576 @@
+{
+  "design": {
+    "lead_days": 1,
+    "radius_km": 25,
+    "train": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "validation": [
+      2022
+    ],
+    "test": [
+      2023,
+      2024,
+      2025
+    ],
+    "features": [
+      "season_sin",
+      "season_cos",
+      "lat",
+      "city_rate",
+      "rain_1d",
+      "rain_3d",
+      "rain_7d",
+      "rain_14d",
+      "rain_30d",
+      "rain_max_7d",
+      "rain_hours_3d",
+      "rain_index",
+      "rain_3d_local",
+      "rain_30d_local",
+      "soil_top",
+      "soil_deep",
+      "humidity_3d",
+      "temperature_3d",
+      "evaporation_7d",
+      "river_log",
+      "river_vs_normal",
+      "river_percentile",
+      "river_change_7d"
+    ]
+  },
+  "counts": {
+    "train": {
+      "city_days": 81104,
+      "flood_days": 343,
+      "share": 0.0042291378970211084
+    },
+    "validation": {
+      "city_days": 13505,
+      "flood_days": 153,
+      "share": 0.011329137356534617
+    },
+    "test": {
+      "city_days": 40552,
+      "flood_days": 222,
+      "share": 0.005474452554744526
+    }
+  },
+  "tuning": {
+    "Logistic regression": {
+      "validation_average_precision": 0.18232829327137826,
+      "settings": {
+        "C": 0.003
+      }
+    },
+    "Random forest": {
+      "validation_average_precision": 0.2522774611992121,
+      "settings": {
+        "max_depth": 6,
+        "min_samples_leaf": 100
+      }
+    },
+    "XGBoost": {
+      "validation_average_precision": 0.2366065838175848,
+      "settings": {
+        "max_depth": 3,
+        "learning_rate": 0.01,
+        "n_estimators": 300,
+        "min_child_weight": 5
+      }
+    }
+  },
+  "test": {
+    "Climatology": {
+      "roc_auc": 0.8306841306965285,
+      "average_precision": 0.029188859680284743,
+      "lift": 5.33183170159868,
+      "alert_5": {
+        "recall": 0.34234234234234234,
+        "precision": 0.03747534516765286
+      },
+      "alert_10": {
+        "recall": 0.45045045045045046,
+        "precision": 0.02466091245376079
+      },
+      "roc_auc_ci": [
+        0.8013531229144661,
+        0.8583134479112173
+      ],
+      "average_precision_ci": [
+        0.02092663833148775,
+        0.041036849254246485
+      ],
+      "brier": 0.005385962411470387,
+      "brier_skill": 0.0
+    },
+    "Three-day rainfall": {
+      "roc_auc": 0.7561150910394651,
+      "average_precision": 0.014555192534662377,
+      "lift": 2.6587485029983275,
+      "alert_5": {
+        "recall": 0.16216216216216217,
+        "precision": 0.01775147928994083
+      },
+      "alert_10": {
+        "recall": 0.28378378378378377,
+        "precision": 0.015536374845869297
+      },
+      "roc_auc_ci": [
+        0.720265254179997,
+        0.7919656060309475
+      ],
+      "average_precision_ci": [
+        0.010473614430895567,
+        0.027494187116451328
+      ],
+      "ap_gain_over_climatology_ci": [
+        -0.027375366105908596,
+        -0.0007948401774031239
+      ],
+      "auc_gain_over_climatology_ci": [
+        -0.1142525139216796,
+        -0.039962896758710266
+      ]
+    },
+    "Logistic regression": {
+      "roc_auc": 0.8306212485731453,
+      "average_precision": 0.024598219354178545,
+      "lift": 4.493274735363281,
+      "alert_5": {
+        "recall": 0.2927927927927928,
+        "precision": 0.03205128205128205
+      },
+      "alert_10": {
+        "recall": 0.46846846846846846,
+        "precision": 0.02564734895191122
+      },
+      "roc_auc_ci": [
+        0.7984058680899568,
+        0.8608755379105786
+      ],
+      "average_precision_ci": [
+        0.018264745724392937,
+        0.03387605687230964
+      ],
+      "brier": 0.005388016156776307,
+      "brier_skill": -0.00038131445209255155,
+      "ap_gain_over_climatology_ci": [
+        -0.011803501878890423,
+        0.0013171169063641943
+      ],
+      "auc_gain_over_climatology_ci": [
+        -0.019885199217570395,
+        0.01764926258956719
+      ]
+    },
+    "Random forest": {
+      "roc_auc": 0.8415583820865249,
+      "average_precision": 0.029468199273119333,
+      "lift": 5.382857733889798,
+      "alert_5": {
+        "recall": 0.3918918918918919,
+        "precision": 0.042899408284023666
+      },
+      "alert_10": {
+        "recall": 0.509009009009009,
+        "precision": 0.027866831072749693
+      },
+      "roc_auc_ci": [
+        0.8082641101170494,
+        0.8727216471975652
+      ],
+      "average_precision_ci": [
+        0.021799646929884314,
+        0.040631788865303164
+      ],
+      "brier": 0.0054050246006617205,
+      "brier_skill": -0.0035392354671353043,
+      "ap_gain_over_climatology_ci": [
+        -0.006203127340045153,
+        0.007499853251762121
+      ],
+      "auc_gain_over_climatology_ci": [
+        -0.011131008001451134,
+        0.029657527704764226
+      ]
+    },
+    "XGBoost": {
+      "roc_auc": 0.8438598901405745,
+      "average_precision": 0.02915444666474422,
+      "lift": 5.325545590759944,
+      "alert_5": {
+        "recall": 0.35135135135135137,
+        "precision": 0.038461538461538464
+      },
+      "alert_10": {
+        "recall": 0.5225225225225225,
+        "precision": 0.028606658446362516
+      },
+      "roc_auc_ci": [
+        0.8108467104442632,
+        0.8744622874712792
+      ],
+      "average_precision_ci": [
+        0.021935380028422585,
+        0.04037736030313111
+      ],
+      "brier": 0.005404980776382968,
+      "brier_skill": -0.0035310987080188205,
+      "ap_gain_over_climatology_ci": [
+        -0.00549366425106312,
+        0.009087566863398368
+      ],
+      "auc_gain_over_climatology_ci": [
+        -0.00801972272327438,
+        0.030938800697417036
+      ]
+    }
+  },
+  "chosen_model": "Random forest",
+  "ablation": {
+    "Season and location": {
+      "roc_auc": 0.8270422170248602,
+      "average_precision": 0.02671724439554335
+    },
+    "+ rainfall": {
+      "roc_auc": 0.8367324304219915,
+      "average_precision": 0.027821582864102357
+    },
+    "+ soil and air": {
+      "roc_auc": 0.8345856146252874,
+      "average_precision": 0.027327656523737136
+    },
+    "+ river discharge": {
+      "roc_auc": 0.8415583820865249,
+      "average_precision": 0.029468199273119333
+    }
+  },
+  "lead_time": {
+    "0": {
+      "Logistic regression": {
+        "roc_auc": 0.8399085919542155,
+        "average_precision": 0.027329180238633857
+      },
+      "Random forest": {
+        "roc_auc": 0.8558354163734774,
+        "average_precision": 0.030166272799980867
+      },
+      "XGBoost": {
+        "roc_auc": 0.860581508858226,
+        "average_precision": 0.03235588496695452
+      }
+    },
+    "1": {
+      "Logistic regression": {
+        "roc_auc": 0.8306212485731453,
+        "average_precision": 0.024598219354178545
+      },
+      "Random forest": {
+        "roc_auc": 0.8415583820865249,
+        "average_precision": 0.029468199273119333
+      },
+      "XGBoost": {
+        "roc_auc": 0.8438598901405745,
+        "average_precision": 0.02915444666474422
+      }
+    },
+    "2": {
+      "Logistic regression": {
+        "roc_auc": 0.8278087534596338,
+        "average_precision": 0.023865539112325296
+      },
+      "Random forest": {
+        "roc_auc": 0.8384434831558562,
+        "average_precision": 0.02874160219768414
+      },
+      "XGBoost": {
+        "roc_auc": 0.8416841463332909,
+        "average_precision": 0.027996285212072147
+      }
+    },
+    "3": {
+      "Logistic regression": {
+        "roc_auc": 0.8229164572457407,
+        "average_precision": 0.025567857289589886
+      },
+      "Random forest": {
+        "roc_auc": 0.838472522857596,
+        "average_precision": 0.029578927839298552
+      },
+      "XGBoost": {
+        "roc_auc": 0.8424123726999998,
+        "average_precision": 0.02976924321056085
+      }
+    },
+    "5": {
+      "Logistic regression": {
+        "roc_auc": 0.8236379821428174,
+        "average_precision": 0.027376094429315753
+      },
+      "Random forest": {
+        "roc_auc": 0.8335707328950572,
+        "average_precision": 0.031476047165686145
+      },
+      "XGBoost": {
+        "roc_auc": 0.834844570580995,
+        "average_precision": 0.03185503231044869
+      }
+    },
+    "7": {
+      "Logistic regression": {
+        "roc_auc": 0.821999249435401,
+        "average_precision": 0.024770555848040325
+      },
+      "Random forest": {
+        "roc_auc": 0.835082640289682,
+        "average_precision": 0.029499065892902573
+      },
+      "XGBoost": {
+        "roc_auc": 0.8366333603625942,
+        "average_precision": 0.029174645161182268
+      }
+    }
+  },
+  "radius": {
+    "15": {
+      "flood_days_test": 190,
+      "roc_auc": 0.8391678337362657,
+      "average_precision": 0.024542529944144395,
+      "climatology_roc_auc": 0.8246517699034266,
+      "climatology_average_precision": 0.024742204241764435
+    },
+    "25": {
+      "flood_days_test": 222,
+      "roc_auc": 0.8415583820865249,
+      "average_precision": 0.029468199273119333,
+      "climatology_roc_auc": 0.8306841306965285,
+      "climatology_average_precision": 0.029188859680284743
+    },
+    "50": {
+      "flood_days_test": 338,
+      "roc_auc": 0.8145577226924711,
+      "average_precision": 0.03806328091545401,
+      "climatology_roc_auc": 0.8065753543983476,
+      "climatology_average_precision": 0.03329752577815167
+    }
+  },
+  "random_split": {
+    "Logistic regression": {
+      "roc_auc": 0.8528774269731463,
+      "average_precision": 0.035605738020186115
+    },
+    "Random forest": {
+      "roc_auc": 0.8718568557198555,
+      "average_precision": 0.07213205796516199
+    },
+    "XGBoost": {
+      "roc_auc": 0.8711464503950156,
+      "average_precision": 0.07209402788740817
+    }
+  },
+  "by_zone": {
+    "North Central": {
+      "flood_days": 35,
+      "city_days": 7672,
+      "roc_auc": 0.8162142950672479,
+      "climatology_roc_auc": 0.7789352587964609,
+      "average_precision": 0.02234329395855468,
+      "climatology_average_precision": 0.014203546293662599
+    },
+    "North East": {
+      "flood_days": 38,
+      "city_days": 6576,
+      "roc_auc": 0.9020745117612017,
+      "climatology_roc_auc": 0.856760477210156,
+      "average_precision": 0.07889125278177424,
+      "climatology_average_precision": 0.031955413003530414
+    },
+    "North West": {
+      "flood_days": 24,
+      "city_days": 7672,
+      "roc_auc": 0.8968684623430963,
+      "climatology_roc_auc": 0.8964189984309623,
+      "average_precision": 0.025671106524586342,
+      "climatology_average_precision": 0.017299780958349997
+    },
+    "South East": {
+      "flood_days": 21,
+      "city_days": 5480,
+      "roc_auc": 0.7906558849955075,
+      "climatology_roc_auc": 0.8168947740297804,
+      "average_precision": 0.018525370788436756,
+      "climatology_average_precision": 0.02619884074946087
+    },
+    "South South": {
+      "flood_days": 41,
+      "city_days": 6576,
+      "roc_auc": 0.7563849441095788,
+      "climatology_roc_auc": 0.7699479351335212,
+      "average_precision": 0.023605714615963367,
+      "climatology_average_precision": 0.020344427440737792
+    },
+    "South West": {
+      "flood_days": 63,
+      "city_days": 6576,
+      "roc_auc": 0.8469751583524038,
+      "climatology_roc_auc": 0.8409859158362153,
+      "average_precision": 0.06964370337657635,
+      "climatology_average_precision": 0.08534481345982167
+    }
+  },
+  "by_year": {
+    "2023": {
+      "flood_days": 68,
+      "city_days": 13505,
+      "roc_auc": 0.8273238073974847,
+      "climatology_roc_auc": 0.8470854182262322,
+      "average_precision": 0.02770170207425296,
+      "climatology_average_precision": 0.03886523330101639
+    },
+    "2024": {
+      "flood_days": 82,
+      "city_days": 13542,
+      "roc_auc": 0.8658473163483492,
+      "climatology_roc_auc": 0.8400019932591599,
+      "average_precision": 0.038558177734476076,
+      "climatology_average_precision": 0.03661481435283058
+    },
+    "2025": {
+      "flood_days": 72,
+      "city_days": 13505,
+      "roc_auc": 0.8250566598013185,
+      "climatology_roc_auc": 0.8046337998461499,
+      "average_precision": 0.045853538330869865,
+      "climatology_average_precision": 0.020170626033145032
+    }
+  },
+  "importance_groups": {
+    "Season": {
+      "mean": 0.0015962470086181926,
+      "sd": 0.0007630966636685786
+    },
+    "City flood history": {
+      "mean": 0.007121074113814768,
+      "sd": 0.000993909394924974
+    },
+    "Latitude": {
+      "mean": 0.0010651459357481016,
+      "sd": 0.00012686189492598665
+    },
+    "Rainfall": {
+      "mean": 0.012917377196202978,
+      "sd": 0.001512001320198721
+    },
+    "Soil and air": {
+      "mean": 0.0006735333553170263,
+      "sd": 0.0007704408507020057
+    },
+    "River discharge": {
+      "mean": 0.007873742411018275,
+      "sd": 0.0012400796399377745
+    }
+  },
+  "within_city_month": {
+    "Three-day rainfall": {
+      "auc": 0.5436042000724151,
+      "ci": [
+        0.49977546148827523,
+        0.5885053784571853
+      ],
+      "strata": 106
+    },
+    "Logistic regression": {
+      "auc": 0.5662856256142347,
+      "ci": [
+        0.5161126331007069,
+        0.6166045861694786
+      ],
+      "strata": 106
+    },
+    "Random forest": {
+      "auc": 0.5487767030466042,
+      "ci": [
+        0.4970995738522259,
+        0.5980824000195315
+      ],
+      "strata": 106
+    },
+    "XGBoost": {
+      "auc": 0.5504060414834738,
+      "ci": [
+        0.5006972539249119,
+        0.5976619418079664
+      ],
+      "strata": 106
+    },
+    "Previous day's rainfall": {
+      "auc": 0.5305177675477163,
+      "ci": [
+        0.4930853766205375,
+        0.5698075257712795
+      ],
+      "strata": 106
+    },
+    "River discharge percentile": {
+      "auc": 0.565716650287074,
+      "ci": [
+        0.5121793082827815,
+        0.6205339112306668
+      ],
+      "strata": 106
+    },
+    "Surface soil moisture": {
+      "auc": 0.548906015620959,
+      "ci": [
+        0.5050684981192886,
+        0.5916572343795914
+      ],
+      "strata": 106
+    }
+  },
+  "year_2022": {
+    "Climatology": {
+      "roc_auc": 0.8727237749503634,
+      "average_precision": 0.10522072498572581
+    },
+    "Logistic regression": {
+      "roc_auc": 0.9060207865850554,
+      "average_precision": 0.18232829327137826
+    },
+    "Random forest": {
+      "roc_auc": 0.9126144965675506,
+      "average_precision": 0.2522774611992121
+    },
+    "within_city_month_chosen": 0.5845129059117402,
+    "river_cities": {
+      "flood_days": 73,
+      "average_precision": 0.44068827110828934,
+      "climatology_average_precision": 0.19632843455717666
+    },
+    "XGBoost": {
+      "roc_auc": 0.9114966987394119,
+      "average_precision": 0.2366065838175848
+    },
+    "flood_days": 153
+  },
+  "river_cities_test": {
+    "cities": [
+      "Lokoja",
+      "Makurdi",
+      "Asaba",
+      "Yenagoa",
+      "Yola"
+    ],
+    "flood_days": 48,
+    "roc_auc": 0.8372913598429063,
+    "climatology_roc_auc": 0.8077538199558173,
+    "average_precision": 0.03558592882000987,
+    "climatology_average_precision": 0.02482160568321554
+  }
+}

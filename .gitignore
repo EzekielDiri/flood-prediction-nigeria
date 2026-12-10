@@ -1,0 +1,8 @@
+__pycache__/
+*.docx
+*.pdf
+Examples from published papers/
+Data/groundsource_download/
+Data/weather/
+Data/city_days_all_dates.pkl
+Data/daily_rain_and_river.csv

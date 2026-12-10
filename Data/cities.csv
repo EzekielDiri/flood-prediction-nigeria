@@ -1,0 +1,38 @@
+city,state,zone,lat,lon,matched,matched_state,population
+Umuahia,Abia,South East,5.52491,7.49461,Umuahia,Abia State,370000
+Yola,Adamawa,North East,9.20839,12.48146,Yola,Adamawa,460000
+Uyo,Akwa Ibom,South South,5.05127,7.9335,Uyo,Akwa Ibom State,436606
+Awka,Anambra,South East,6.21269,7.07199,Awka,Anambra,167738
+Bauchi,Bauchi,North East,10.31032,9.84388,Bauchi,Bauchi,693700
+Yenagoa,Bayelsa,South South,4.92675,6.26764,Yenagoa,Bayelsa State,365000
+Makurdi,Benue,North Central,7.73375,8.52139,Makurdi,Benue State,390000
+Maiduguri,Borno,North East,11.84692,13.15712,Maiduguri,Borno State,1110000
+Calabar,Cross River,South South,4.95893,8.32695,Calabar,Cross River State,540000
+Asaba,Delta,South South,6.19824,6.73187,Asaba,Delta,73374
+Abakaliki,Ebonyi,South East,6.32485,8.11368,Abakaliki,Ebonyi State,134102
+Benin City,Edo,South South,6.33815,5.62575,Benin City,Edo State,1782000
+Ado-Ekiti,Ekiti,South West,7.62329,5.22087,Ado-Ekiti,Ekiti State,435000
+Enugu,Enugu,South East,6.44132,7.49883,Enugu,Enugu State,950000
+Gombe,Gombe,North East,10.28969,11.16729,Gombe,Gombe State,560000
+Owerri,Imo,South East,5.48363,7.03325,Owerri,Imo State,545000
+Dutse,Jigawa,North West,11.75618,9.33896,Dutse,Jigawa State,17129
+Kaduna,Kaduna,North West,10.52641,7.43879,Kaduna,Kaduna State,1850000
+Kano,Kano,North West,12.00012,8.51672,Kano,Kano State,4910000
+Katsina,Katsina,North West,12.99082,7.60177,Katsina,Katsina State,670000
+Birnin Kebbi,Kebbi,North West,12.45389,4.1975,Birnin Kebbi,Kebbi,108164
+Lokoja,Kogi,North Central,7.79688,6.74048,Lokoja,Kogi State,60579
+Ilorin,Kwara,North Central,8.49664,4.54214,Ilorin,Kwara State,1080000
+Ikeja,Lagos,South West,6.59651,3.34205,Ikeja,Lagos,313196
+Lafia,Nasarawa,North Central,8.4939,8.51532,Lafia,Nasarawa State,127236
+Minna,Niger,North Central,9.61524,6.54776,Minna,Niger State,425000
+Abeokuta,Ogun,South West,7.15571,3.34509,Abeokuta,Ogun State,735000
+Akure,Ondo,South West,7.25256,5.19312,Akure,Ondo State,730000
+Osogbo,Osun,South West,7.77104,4.55698,Osogbo,Osun State,645000
+Ibadan,Oyo,South West,7.37756,3.90591,Ibadan,Oyo State,3649000
+Jos,Plateau,North Central,9.92849,8.89212,Jos,Plateau State,1040000
+Port Harcourt,Rivers,South South,4.77742,7.0134,Port Harcourt,Rivers State,2120000
+Sokoto,Sokoto,North West,13.06269,5.24322,Sokoto,Sokoto State,1040000
+Jalingo,Taraba,North East,8.89367,11.3596,Jalingo,Taraba State,117757
+Damaturu,Yobe,North East,11.74697,11.96083,Damaturu,Yobe State,46000
+Gusau,Zamfara,North West,12.17024,6.66412,Gusau,Zamfara State,226857
+Abuja,Federal Capital Territory,North Central,9.05785,7.49508,Abuja,FCT,2690000
