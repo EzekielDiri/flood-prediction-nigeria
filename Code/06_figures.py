@@ -93,20 +93,20 @@ def workflow():
     def arrow(x1, y1, x2, y2):
         ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", lw=0.8, color=DARK))
 
-    box(1, 51, 30, 12, "Flood records\n(Groundsource)", "#e8eff7")
-    box(35, 51, 30, 12, "Rainfall, soil moisture\nand air (ERA5)", "#e8eff7")
+    box(1, 51, 30, 12, "Flood event records\n(Groundsource)", "#e8eff7")
+    box(35, 51, 30, 12, "Meteorological and soil\nmoisture data (ERA5)", "#e8eff7")
     box(69, 51, 30, 12, "River discharge\n(GloFAS)", "#e8eff7")
-    box(1, 35, 30, 10, "Records within 25 km\nof 37 cities")
-    box(35, 35, 64, 10, "Daily predictors for each city, observed up to the previous day")
+    box(1, 35, 30, 10, "Events within 25 km\nof 37 cities")
+    box(35, 35, 64, 10, "Antecedent predictors computed to the preceding day")
     arrow(16, 51, 16, 45)
     arrow(50, 51, 50, 45)
     arrow(84, 51, 84, 45)
-    box(20, 21, 60, 9, "One row per city per day, 2016–2025")
+    box(20, 21, 60, 9, "City-day dataset, 2016–2025 (n = 135,161)")
     arrow(16, 35, 36, 30)
     arrow(67, 35, 60, 30)
     box(1, 7, 30, 9, "Training\n2016–2021", "#f6ece3")
-    box(35, 7, 30, 9, "Model settings\n2022", "#f6ece3")
-    box(69, 7, 30, 9, "Testing\n2023–2025", "#f6ece3")
+    box(35, 7, 30, 9, "Hyperparameter tuning\n2022", "#f6ece3")
+    box(69, 7, 30, 9, "Independent test\n2023–2025", "#f6ece3")
     arrow(35, 21, 16, 16)
     arrow(50, 21, 50, 16)
     arrow(65, 21, 84, 16)
@@ -125,7 +125,7 @@ def records_per_year(floods_city):
     ax.bar_label(bars, fontsize=8, padding=2)
     ax.set_ylabel("Flood days (all cities)")
     keys = [Patch(color=colour, label=label) for label, colour in
-            (("Training", "#8fb0d3"), ("Settings", "#c9a27e"), ("Testing", BLUE))]
+            (("Training", "#8fb0d3"), ("Validation", "#c9a27e"), ("Test", BLUE))]
     ax.legend(handles=keys, loc="upper left", fontsize=8)
     save(fig, "fig03_floods_per_year.png")
 
@@ -146,7 +146,7 @@ def seasonality(table):
         axes[1, j].set_xticks(months, list("JFMAMJJASOND"))
         axes[1, j].set_xlabel("Month")
     axes[0, 0].set_ylabel("Flood days")
-    axes[1, 0].set_ylabel("Mean rainfall (mm)")
+    axes[1, 0].set_ylabel("Mean monthly rainfall (mm)")
     fig.tight_layout()
     save(fig, "fig04_seasonality.png")
 
@@ -158,14 +158,14 @@ def around_onset(table):
     offsets = np.arange(-14, 8)
     idx = t.index[(t["flood_25km"] == 1) & t["date"].between("2016-01-15", "2025-12-24")].to_numpy()
     fig, axes = plt.subplots(1, 2, figsize=(6.8, 2.8))
-    for ax, col, label, scale in ((axes[0], "rain_1d", "Daily rainfall (mm)", 1),
+    for ax, col, label, scale in ((axes[0], "rain_1d", "Mean daily rainfall (mm)", 1),
                                   (axes[1], "river_percentile", "River discharge percentile", 100)):
         flood = [t[col].to_numpy()[idx + k].mean() * scale for k in offsets]
         usual = [normal[col].to_numpy()[idx + k].mean() * scale for k in offsets]
-        ax.plot(offsets, flood, color=ORANGE, lw=1.6, marker="o", ms=3, label="Around reported floods")
-        ax.plot(offsets, usual, color=DARK, ls="--", lw=1.1, label="Usual for city and month")
+        ax.plot(offsets, flood, color=ORANGE, lw=1.6, marker="o", ms=3, label="Flood events")
+        ax.plot(offsets, usual, color=DARK, ls="--", lw=1.1, label="Climatological mean")
         ax.axvline(0, color=GREY, lw=0.7)
-        ax.set_xlabel("Days from flood report")
+        ax.set_xlabel("Days relative to flood report")
         ax.set_ylabel(label)
     axes[0].legend(fontsize=7.5, loc="upper left")
     fig.tight_layout()
@@ -193,7 +193,7 @@ def curves(pred):
         top = max(top, precision[keep].max())
         ax.plot(recall[keep], precision[keep], lw=1.4, label=name, **style)
     ax.axhline(y.mean(), color="#bbbbbb", lw=0.8)
-    ax.text(0.02, y.mean() * 0.8, "no skill", ha="left", va="top", fontsize=7.5, color=GREY)
+    ax.text(0.02, y.mean() * 0.8, "No-skill level", ha="left", va="top", fontsize=7.5, color=GREY)
     ax.set_xlabel("Recall")
     ax.set_ylabel("Precision")
     ax.set_xlim(0, 1)
@@ -210,8 +210,8 @@ def warning_budget(pred):
         order = np.argsort(-pred[name].to_numpy(), kind="stable")
         caught = np.cumsum(y[order]) / y.sum()
         ax.plot(shares * 100, caught[(shares * len(y)).astype(int) - 1] * 100, lw=1.4, label=name, **style)
-    ax.set_xlabel("City-days under warning (%)")
-    ax.set_ylabel("Reported floods captured (%)")
+    ax.set_xlabel("City-days under alert (%)")
+    ax.set_ylabel("Flood days detected (%)")
     ax.set_xlim(0, 30)
     ax.set_ylim(0, None)
     ax.legend(fontsize=8)
@@ -221,11 +221,11 @@ def warning_budget(pred):
 def importance(results):
     items = sorted(results["importance_groups"].items(), key=lambda kv: kv[1]["mean"])
     fig, ax = plt.subplots(figsize=(5.4, 2.8))
-    ax.barh([k for k, _ in items], [v["mean"] for _, v in items],
+    ax.barh([{"Soil and air": "Soil moisture and atmosphere"}.get(k, k) for k, _ in items], [v["mean"] for _, v in items],
             xerr=[v["sd"] for _, v in items], color=BLUE, height=0.62,
             error_kw=dict(lw=0.8, capsize=2))
     ax.axvline(0, color=DARK, lw=0.7)
-    ax.set_xlabel("Fall in average precision when shuffled")
+    ax.set_xlabel("Decrease in average precision after permutation")
     save(fig, "fig09_importance.png")
 
 
@@ -238,7 +238,7 @@ def lead_time(results):
             ax.plot(leads, [results["lead_time"][str(k)][name][key] for k in leads],
                     marker="o", ms=3.5, lw=1.4, label=name, **STYLE[name])
         ax.axhline(results["test"]["Climatology"][key], label="Climatology", lw=1.2, **STYLE["Climatology"])
-        ax.set_xlabel("Warning time (days)")
+        ax.set_xlabel("Lead time (days)")
         ax.set_ylabel(label)
         ax.set_xticks(leads)
     axes[0].set_ylim(0, None)
@@ -260,8 +260,8 @@ def calibration(pred):
         top = max(top, max(x), max(o))
         ax.plot(x, o, marker=marker, ms=4, lw=1.1, label=name, **STYLE[name])
     ax.plot([0, top * 1.05], [0, top * 1.05], color="#bbbbbb", lw=0.8)
-    ax.set_xlabel("Predicted probability of a flood report (%)")
-    ax.set_ylabel("Observed share of days with a report (%)")
+    ax.set_xlabel("Mean predicted probability (%)")
+    ax.set_ylabel("Observed frequency (%)")
     ax.legend(fontsize=8)
     save(fig, "fig11_calibration.png")
 
@@ -275,11 +275,11 @@ def case_series(pred, results):
     fig, axes = plt.subplots(len(city_names), 1, figsize=(6.8, 4.2), sharex=True)
     for ax, city in zip(axes, city_names):
         p = pred[(pred["city"] == city) & (pred["date"].dt.year == 2024)].sort_values("date")
-        ax.plot(p["date"], p[chosen] * 100, color=BLUE, lw=1.0, label="Predicted risk")
+        ax.plot(p["date"], p[chosen] * 100, color=BLUE, lw=1.0, label="Predicted probability")
         floods = p[p["flood"] == 1]
-        ax.scatter(floods["date"], floods[chosen] * 100, color=ORANGE, s=22, zorder=3, label="Flood reported")
+        ax.scatter(floods["date"], floods[chosen] * 100, color=ORANGE, s=22, zorder=3, label="Reported flood")
         ax.set_title(f"{city}, 2024", fontsize=10)
-        ax.set_ylabel("Risk (%)")
+        ax.set_ylabel("Probability (%)")
         ax.set_ylim(0, None)
     axes[0].legend(fontsize=8, loc="upper left")
     fig.tight_layout()
@@ -295,7 +295,7 @@ def zones(results):
     ax.barh(pos - 0.19, [z[n]["climatology_roc_auc"] for n in names], height=0.36, color="#b9b9b9", label="Climatology")
     ax.set_yticks(pos, [f"{n} (n = {z[n]['flood_days']})" for n in names])
     ax.set_xlim(0.5, 1.0)
-    ax.set_xlabel("ROC-AUC, 2023–2025")
+    ax.set_xlabel("ROC-AUC, test period 2023–2025")
     ax.legend(fontsize=8, loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2)
     save(fig, "fig13_zones.png")
 
@@ -310,11 +310,11 @@ def within_month(results):
     fig, ax = plt.subplots(figsize=(5.6, 2.9))
     ax.errorbar(x, pos, xerr=[low, high], fmt="o", color=BLUE, ms=5, lw=1.1, capsize=2.5)
     ax.axvline(0.5, color=DARK, ls="--", lw=0.9)
-    ax.text(0.503, len(names) - 0.55, "chance", fontsize=7.5, color=DARK)
-    ax.set_yticks(pos, names)
+    ax.text(0.503, len(names) - 0.55, "Chance", fontsize=7.5, color=DARK)
+    ax.set_yticks(pos, [n.replace("Previous day's", "Previous-day") for n in names])
     ax.set_ylim(-0.6, len(names) - 0.2)
     ax.set_xlim(0.45, 0.75)
-    ax.set_xlabel("ROC-AUC within the same city and month")
+    ax.set_xlabel("ROC-AUC within city and calendar month")
     save(fig, "fig14_within_month.png")
 
 

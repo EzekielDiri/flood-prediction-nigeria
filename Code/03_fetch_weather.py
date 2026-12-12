@@ -1,8 +1,5 @@
-"""Download daily weather (ERA5 based) and river discharge (GloFAS) for every city.
-
-Open-Meteo limits free use per minute, hour and day, so each city is saved as soon as it
-arrives and the script waits whenever a limit is reached. Running it again resumes.
-"""
+"""Download daily weather (ERA5) and river discharge (GloFAS) for every city.
+Each city is saved on arrival and the script waits at rate limits, so rerunning resumes."""
 import json
 import sys
 import time

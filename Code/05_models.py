@@ -1,8 +1,6 @@
 """Train and test the flood models.
-
-Training uses 2016-2021, settings are chosen on 2022, and 2023-2025 is used once for testing.
-Every statistic that depends on flood records is computed from training years only.
-"""
+Fit on 2016-2021, choose settings on 2022, test once on 2023-2025.
+Statistics that depend on flood records use training years only."""
 import itertools
 import json
 from pathlib import Path

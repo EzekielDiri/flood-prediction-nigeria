@@ -1,10 +1,6 @@
 """Two follow-up checks.
-
-1. Within the same city and calendar month, does a model rank flood days above other days?
-   This removes everything that place and season already explain.
-2. How did the models and the climatological baseline compare in 2022, the year of the
-   largest floods in the record?
-"""
+1. Flood days against other days within the same city and calendar month.
+2. Models against the climatological baseline in 2022, the year of the largest floods."""
 import importlib.util
 import json
 from pathlib import Path
