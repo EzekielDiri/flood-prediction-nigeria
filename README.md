@@ -1,4 +1,4 @@
-# Predicting flood days in Nigerian cities
+# Nigerian Flood Day Prediction
 
 Can the day of a reported flood in a Nigerian city be predicted from conditions observed up to the day before? This repository holds the code, data tables and figures of a study of the 36 state capitals and Abuja, 2016 to 2025.
 
